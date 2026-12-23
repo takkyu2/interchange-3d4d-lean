@@ -143,20 +143,26 @@ averaged one-point return probability to $T$:
    general finite directed wiring with independent two-port switches and a pin
    set $P$ containing $T$. For each $x \in P$, follow the permutation for at
    least one step until the first return $\sigma(x) \in P$ (or `none` if $x$
-   lies on an unpinned cycle). Given a common nonnegative payoff $b$ on exits
-   and $W = \prod_{i \in T} b(\sigma(i))$, if two paths from $T$ traverse the
-   two inputs of the same switch, flipping that switch leaves the set of
-   exits reached by $T$ invariant and preserves $W$ even if internal cycles are
-   created ([`Toth34/Tracks.lean`](../Toth34/Tracks.lean)). Processing the
-   readers $i \in T$ sequentially and multiplying a martingale-like density $H$
-   by the conditional likelihood ratio $D = F_i(A') / F_i(A)$ only when a switch
-   is read for the very first time globally keeps $\mathbb E[H] = \prod_{i \in T} \mathbb E[b(\sigma(i))]$
-   constant, while on shared switches where updates are skipped the invariance
-   of $W$ gives $\mathbb E[J W \log D] \le \mathbb E[J W (D - 1)] = 0$
+   lies on an unpinned cycle). Given a common strictly positive payoff $b > 0$
+   on exits, set $X_i = b(\sigma(i))$ and $W = \prod_{i \in T} X_i$ (extending
+   to nonnegative payoffs $b \ge 0$ by replacing $b$ with $b + \eta$ and letting
+   $\eta \downarrow 0$ in `Wiring.common_product`). If two paths from $T$
+   traverse the two inputs of the same switch, flipping that switch leaves the
+   set of exits reached by $T$ invariant and preserves $W$ even if internal
+   cycles are created ([`Toth34/Tracks.lean`](../Toth34/Tracks.lean)).
+   Processing the readers $i \in T$ sequentially and writing
+   $F_i(A) = \mathbb E[X_i \mid A]$ for the conditional expectation given the
+   switches recorded in $A$, multiplying a martingale-like density $H$ by the
+   conditional likelihood ratio $D = F_i(A') / F_i(A)$ only when a switch is
+   read for the very first time globally keeps
+   $\mathbb E[H] = \prod_{i \in T} \mathbb E[X_i]$ constant, while on the event
+   $\mathrm{skip}$ that the switch was already seen by an earlier reader (so the
+   update is skipped) the invariance of $W$ gives
+   $\mathbb E[\mathbf 1_{\mathrm{skip}} W \log D] \le \mathbb E[\mathbf 1_{\mathrm{skip}} W (D - 1)] = 0$
    ([`Toth34/ExpBase.lean`](../Toth34/ExpBase.lean),
    [`Toth34/StepPrice.lean`](../Toth34/StepPrice.lean),
    [`Toth34/ReadProduct.lean`](../Toth34/ReadProduct.lean)). Summing and using
-   $W \log(H / W) \le H - W$ gives $\mathbb E[W] \le \prod_{i \in T} \mathbb E[b(\sigma(i))]$,
+   $W \log(H / W) \le H - W$ gives $\mathbb E[W] \le \prod_{i \in T} \mathbb E[X_i]$,
    and AM–GM yields [`Wiring.power_test`](../Toth34/PinTest.lean#L107) without
    dividing by zero-probability histories.
 2. **Coupling random pins as switches.** Rather than conditioning on $R$ before

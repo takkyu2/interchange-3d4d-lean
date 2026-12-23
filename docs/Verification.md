@@ -142,7 +142,7 @@ dependency closure of every target:
 | `LICENSE` SHA-256 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` (verbatim Apache-2.0) |
 | `con-ron` binary SHA-256 | `7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3` |
 | `Lean SHA256` (93 Lean files) | `988c2298edfe896b5ccc4f5b320cc4241733af9bf9333bf17ba744242487e229` |
-| `Inputs SHA256` (106 verification inputs) | `71aeb011b6056adf92f92e29f3bfe8ab67dcf5dcdb3aa6141eae0235577456eb` (pre-refinement build manifest: `c08292ff3fbb1d22df12a1bd3276ca6eeb7ba66e48ec8fde84dc5b864b13d570`) |
+| `Inputs SHA256` (106 verification inputs) | `413f495a212dbde0b9c7c5866887cee45e3494a622c9b262e2c5f5479991ab9c` (pre-refinement build manifest: `c08292ff3fbb1d22df12a1bd3276ca6eeb7ba66e48ec8fde84dc5b864b13d570`) |
 | Lean source inventory | 93 files, every file starting with `module`, longest file `Toth34/Torus.lean` at 356 physical lines |
 | `Challenge.lean` | 271 physical lines, 13,573 bytes; 9 pinned `Mathlib.*` submodule imports |
 

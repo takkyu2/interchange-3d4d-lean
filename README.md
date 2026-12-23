@@ -73,7 +73,7 @@ directly inside the conclusion alongside the two strict positivity bounds.
 | Component | Meaning |
 | --- | --- |
 | [Sites, edges, and clocks](Challenge.lean#L50) | Each site $x \in \mathbb Z^d$ is paired with each positive coordinate direction $i \in \mathrm{Fin}\,d$, giving a unique label for every undirected nearest-neighbor bond. |
-| [Time layers](Challenge.lean#L71) and [product law](Challenge.lean#L84) | The interval $[0, s]$ is partitioned into $M = \lceil 16s \rceil + 1$ equal layers. Independently across all bonds and layers, each bond receives a Poisson ring count of mean $s / M$ together with independent uniform relative times on $[0, 1]$, with unit cycle weight. |
+| [Time layers](Challenge.lean#L71) and [product law](Challenge.lean#L84) | The interval $[0, s]$ is partitioned into $b = \lceil 16s \rceil + 1$ equal layers. Independently across all bonds and layers, each bond receives a Poisson ring count of mean $s / b$ together with independent uniform relative times on $[0, 1]$, with unit cycle weight. |
 | [Torus sites, bonds](Challenge.lean#L92), and [`box`](Challenge.lean#L157) | On a centered box of side length $N = L + 3$, positive coordinate steps wrap periodically across the boundary. Swaps on all $d N^d$ torus bonds are applied in chronological order from the identity, fixing sites outside the box. |
 | [Closed layers](Challenge.lean#L145) and [`lattice`](Challenge.lean#L163) | Each site maps to its eventual value under the coupled torus permutations as $L \to \infty$, falling back to the identity on the null set where stabilization fails so that `lattice` is total. Because at most $2d \le 8$ bonds meet a site, each layer has almost surely finite active components, so `lattice` acts by chronological local transpositions and is almost surely bijective. |
 | [Return tails](Challenge.lean#L173), [`theta`](Challenge.lean#L182), and [`pairProb`](Challenge.lean#L186) | A vertex fails to return within $a$ steps (`Long`) when none of its first $a$ positive iterates returns to the start; `InfiniteAt` asserts no positive return at all. The two-step limit in [`Limits`](Challenge.lean#L200) sends $L \to \infty$ through all integers at each fixed cutoff $a$, and then sends $a \to \infty$. |
@@ -95,9 +95,9 @@ bound to the infinite lattice via `finite_to_infinite`:
    torus side length $N = L + 3$ (volume $V = N^d$) and time $s$, we first
    approximate the Poisson clock field by a fine time mesh of $J$ complete
    sweeps over all torus bonds, with each gate swapping independently with
-   probability $\lambda = 1 - e^{-s/J}$. Independent Bernoulli "pins" are placed
-   at phase zero with real mean count $\nu \in [0, V]$ without altering the swap
-   law. Using an adaptive product-measure exposure argument and representing
+   probability $\lambda = 1 - e^{-s/J}$. Independent Bernoulli "pins"
+   $\mathcal R_\nu$ are placed at phase zero with real mean count
+   $\nu \in [0, V]$ without altering the swap law. Using an adaptive product-measure exposure argument and representing
    random pins as additional two-way switches attached to external ports, the
    probability that every site in a test set $T$ misses the pins is bounded by
    $r^{|T|}$, where $r$ is the averaged one-point return probability to $T$
@@ -117,21 +117,25 @@ bound to the infinite lattice via `finite_to_infinite`:
    functions at both ends of the period. In dimensions $d \in \{3, 4\}$,
    multiscale cube averaging over sparse bad-block trees around the exposed
    obstacles $O$ controls the squared deviations from a common top-level
-   average $z$ by $\beta D(W)$ uniformly over wide sets, where $D(W)$ is the
-   free-edge Dirichlet energy dissipated across sweeps without realized swaps.
-   Because the same multiscale average handles both signs of $S$, the identical
-   one-point bound serves both pin addition and pin thinning.
+   average $z$ by $\beta D(W)$ uniformly over wide sets for a volume-independent
+   constant $\beta > 0$, where $D(W)$ is the free-edge Dirichlet energy
+   dissipated across sweeps without realized swaps. Because the same multiscale
+   average handles both signs of $S$, the identical one-point bound serves both
+   pin addition and pin thinning.
 4. **Finite induction, real-parameter continuation, and first-moment recovery.**
-   Under the bootstrap assumption $q(\nu) = \Pr(|(B_{\mathcal R_\nu})_0| > \delta V) \le \delta / 8$,
-   a finite induction on the number of unpinned sites bounds sparse missed-mass
-   events by $p^{|A|}$. Thinning $\mathcal R_\nu$ into two independent fields
-   then improves $q(\nu)$ strictly below $\delta / 8$. Because $q(\nu)$ is
-   continuous in the real mean pin count $\nu \in [N_0, V]$ and satisfies
-   $q(V) = 0$, the bootstrap assumption is removed down to a volume-independent
-   constant $N_0$, and a first-moment union bound gives
-   $\mathbb E\sum_C (|C| / V)^2 \ge 1 / (2 N_0)$.
-5. **Time-mesh limit and transfer to the infinite lattice.** Because the
-   threshold $s_0 = 8u$ and pin count $N_0$ are fixed before the volume and mesh
+   Writing $B_P$ for the union of space-time cycles avoiding a pin set $P$ and
+   $(B_P)_0$ for its phase-zero slice, fix suitable volume-independent levels
+   $0 < \delta \ll p < 1$. Under the bootstrap assumption
+   $q(\nu) = \Pr(|(B_{\mathcal R_\nu})_0| > \delta V) \le \delta / 8$, a finite
+   induction on the number of unpinned space-time wires bounds sparse
+   missed-mass events by $p^{|A|}$ for every sparse test set $A$. Thinning
+   $\mathcal R_\nu$ into two independent fields then improves $q(\nu)$ strictly
+   below $\delta / 8$. Because $q(\nu)$ is continuous in the real mean pin count
+   $\nu \in [N_0, V]$ and satisfies $q(V) = 0$, the bootstrap assumption is
+   removed down to a volume-independent constant $N_0$, and a first-moment union
+   bound gives $\mathbb E\sum_C (|C| / V)^2 \ge 1 / (2 N_0)$.
+5. **Time-mesh limit and transfer to the infinite lattice.** Because the time
+   threshold $s_0 > 0$ and pin count $N_0$ are fixed before the volume and mesh
    limits, refining the time mesh at fixed $(s, L)$ transfers the bound
    $1 / (2 N_0)$ to the continuous-time Poisson expectation `pairProb d s L`.
    Taking $\liminf_{L \to \infty}$ and applying `finite_to_infinite` yields
