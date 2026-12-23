@@ -1,0 +1,8 @@
+PalomarSubmission 44e9b92236abf993fa0e97c7d01046bd661a8d61 PyYAML 6.0.2
+v0.4 original substantive-development {'arxiv': ['math.PR', 'math-ph'], 'msc2020': ['60K35', '82C22']}
+7 targets and 3 axioms
+LICENSE cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30
+Lean v4.36.0 Registry con-ron v4.37.0-rc2
+9 pinned packages leanprover-community/mathlib4 fc4f59e577feb1a4956671bc04ac18aaaf8cd842
+93 Lean modules. Challenge imports: Mathlib.Data.Finset.Sort Mathlib.Data.Fintype.Pi Mathlib.Data.Int.Interval Mathlib.Dynamics.PeriodicPts.Defs Mathlib.MeasureTheory.Constructions.UnitInterval Mathlib.Order.PiLex Mathlib.Order.Prod.Lex.Basic Mathlib.Probability.Distributions.Poisson.Basic Mathlib.Probability.ProductMeasure
+Static checks passed.

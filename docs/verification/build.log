@@ -1,0 +1,208 @@
+Started 2026-12-23T03:13:39.621756Z
+Package: 109 files, 560732 bytes. Lean: 93 files, maximum 356 lines.
+Challenge: 271 lines, 13573 bytes. 7 statement slots, none in proof files.
+Solution: 88 modules, all reachable from Solution.
+Lean SHA256   988c2298edfe896b5ccc4f5b320cc4241733af9bf9333bf17ba744242487e229
+Inputs SHA256 c08292ff3fbb1d22df12a1bd3276ca6eeb7ba66e48ec8fde84dc5b864b13d570
+Up to 2 worker(s), one thread per Lean worker, PYTHONHASHSEED=0.
+Lean (version 4.36.0, arm64-apple-darwin24.6.0, commit 611c117bfaf7b7ae1cfcf246ce6fba31e8f509e9, Release)
+Lake version 5.0.0-src+611c117 (Lean version 4.36.0)
+All 9 pinned dependency trees clean. Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842.
+Build directory: .lake/verify-mpu0oenl
+Starting Challenge
+⚠ [6466/6468] Built Challenge (3.1s)
+warning: Challenge.lean:214:8: declaration uses `sorry`
+warning: Challenge.lean:223:8: declaration uses `sorry`
+warning: Challenge.lean:239:8: declaration uses `sorry`
+warning: Challenge.lean:249:8: declaration uses `sorry`
+warning: Challenge.lean:256:8: declaration uses `sorry`
+warning: Challenge.lean:263:8: declaration uses `sorry`
+warning: Challenge.lean:268:8: declaration uses `sorry`
+Build completed successfully (6468 jobs).
+Completed Challenge in 10.95 s
+Starting Solution
+✔ [2021/2035] Built Toth34.Routes (1.2s)
+✔ [2029/2107] Built Toth34.Tracks (1.5s)
+✔ [2117/2193] Built Toth34.ReaderLaw (1.5s)
+✔ [3989/4013] Built Toth34.Flip (1.3s)
+✔ [3991/4033] Built Toth34.ExpBase (1.0s)
+✔ [3993/4033] Built Toth34.StepPrice (2.1s)
+✔ [3995/4037] Built Toth34.Cycles (1.6s)
+✔ [3997/4037] Built Toth34.ReadProduct (2.1s)
+✔ [3999/4037] Built Toth34.Scheme (3.1s)
+✔ [4001/4051] Built Toth34.PinTest (1.9s)
+✔ [4003/4055] Built Toth34.Observe (1.8s)
+✔ [4005/4055] Built Toth34.Products (2.2s)
+✔ [4006/4055] Built Toth34.Ports (2.8s)
+✔ [4007/4055] Built Toth34.Gate (2.3s)
+✔ [4008/4055] Built Toth34.Mix (1.9s)
+✔ [4013/4067] Built Toth34.RandomTest (1.5s)
+✔ [4014/4067] Built Toth34.Heat (1.6s)
+✔ [4017/4067] Built Toth34.Marks (1.8s)
+✔ [4019/4067] Built Toth34.Dirichlet (2.1s)
+✔ [4021/4067] Built Toth34.Frame (1.7s)
+✔ [4023/4067] Built Toth34.Graph (1.5s)
+✔ [4025/4075] Built Toth34.Circuit (1.6s)
+✔ [4027/4085] Built Toth34.AddPins (1.0s)
+✔ [4029/4085] Built Toth34.Output (1.6s)
+✔ [4031/4085] Built Toth34.Thin (1.7s)
+✔ [4033/4085] Built Toth34.Growth (1.5s)
+✔ [4034/4085] Built Toth34.PeriodEnergy (1.7s)
+✔ [4037/4085] Built Toth34.Moment (2.0s)
+✔ [4039/4085] Built Toth34.LocalBound (2.9s)
+✔ [4040/4085] Built Toth34.Travel (2.0s)
+✔ [4043/4085] Built Toth34.Continuity (1.8s)
+✔ [4045/4085] Built Toth34.Mass (1.0s)
+✔ [4047/4085] Built Toth34.Oscillation (1.7s)
+✔ [4049/4085] Built Toth34.Cube (1.7s)
+✔ [4050/4085] Built Toth34.MarkCount (2.6s)
+✔ [4053/4085] Built Toth34.Chart (1.7s)
+✔ [4054/4087] Built Toth34.Rect (1.8s)
+✔ [4057/4091] Built Toth34.Witness (1.8s)
+✔ [4061/4091] Built Toth34.SparseTree (1.9s)
+✔ [4065/4091] Built Toth34.Charge (1.0s)
+✔ [4067/4091] Built Toth34.Risk (2.1s)
+✔ [4071/4091] Built Toth34.Scatter (1.8s)
+✔ [4073/4095] Built Toth34.Shell (3.3s)
+✔ [4076/4095] Built Toth34.Volume (3.1s)
+✔ [4079/4105] Built Toth34.Shift (2.1s)
+✔ [4084/4109] Built Toth34.Averaging (1.7s)
+✔ [4088/4109] Built Toth34.LevelsGrid (1.6s)
+✔ [4092/4115] Built Toth34.Anchor (1.7s)
+✔ [4097/4123] Built Toth34.SumOsc (1.9s)
+✔ [4105/4129] Built Toth34.Fitting (2.1s)
+✔ [4115/4201] Built Toth34.Powers (2.9s)
+✔ [6570/6609] Built Toth34.Model (2.8s)
+✔ [6573/6609] Built Toth34.Measurability (2.3s)
+✔ [6575/6609] Built Toth34.Source (2.5s)
+✔ [6577/6609] Built Toth34.PoissonVoid (2.9s)
+✔ [6579/6615] Built Toth34.Signal (3.0s)
+✔ [6581/6615] Built Toth34.PoissonInputs (2.6s)
+✔ [6583/6615] Built Toth34.Interpolate (2.7s)
+✔ [6585/6615] Built Toth34.ClockTimes (3.4s)
+✔ [6587/6639] Built Toth34.Increment (2.7s)
+✔ [6589/6639] Built Toth34.ClockFactors (3.4s)
+✔ [6590/6639] Built Toth34.ClockMesh (5.2s)
+✔ [6591/6639] Built Toth34.Locality (5.0s)
+✔ [6594/6646] Built Toth34.Experiment (2.9s)
+✔ [6598/6646] Built Toth34.Ranks (4.0s)
+✔ [6599/6646] Built Toth34.EqualBins (2.9s)
+✔ [6600/6646] Built Toth34.Stabilization (2.1s)
+✔ [6602/6646] Built Toth34.ExtraPin (2.2s)
+✔ [6606/6646] Built Toth34.Labels (2.8s)
+✔ [6607/6646] Built Toth34.Limits (2.6s)
+✔ [6609/6646] Built Toth34.PeriodLaw (2.6s)
+✔ [6610/6646] Built Toth34.AvgCharge (2.1s)
+✔ [6614/6646] Built Toth34.PeriodWords (2.1s)
+✔ [6615/6646] Built Toth34.Score (2.3s)
+✔ [6618/6646] Built Toth34.Torus (3.2s)
+✔ [6619/6646] Built Toth34.Windows (2.0s)
+✔ [6622/6646] Built Toth34.Bridge (2.7s)
+✔ [6623/6646] Built Toth34.Schedule (2.2s)
+✔ [6626/6646] Built Toth34.LocalAction (2.1s)
+✔ [6627/6646] Built Toth34.Fractions (2.4s)
+✔ [6628/6646] Built Toth34.CycleWord (1.9s)
+✔ [6632/6646] Built Toth34.MeshOrder (2.6s)
+✔ [6634/6646] Built Toth34.Physical (2.6s)
+✔ [6636/6646] Built Toth34.MeshTime (2.4s)
+✔ [6638/6646] Built Toth34.Covering (2.2s)
+✔ [6640/6646] Built Toth34.Network (1.9s)
+✔ [6642/6646] Built Toth34.Conclusion (1.7s)
+✔ [6644/6646] Built Solution (1.6s)
+Build completed successfully (6646 jobs).
+Completed Solution in 206.15 s
+--- Axioms.lean ---
+'Toth34.pairMass_le_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth34.clock_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth34.lattice_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth34.cycle_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth34.finite_to_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth34.three_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Toth34.four_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- .lake/verify-mpu0oenl/Restated.lean ---
+'Restated.pairMass_le_tail' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.clock_construction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.lattice_action' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.cycle_fraction' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.finite_to_infinite' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.three_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Restated.four_dimensions' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- scripts/Projection.lean ---
+'_private.scripts.Projection.0.Restated.three' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scripts.Projection.0.Restated.four' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scripts.Projection.0.Restated.orbit_equivalence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scripts.Projection.0.Restated.independent_sites' depends on axioms: [propext, Classical.choice, Quot.sound]
+'_private.scripts.Projection.0.Restated.first_rank_both_dimensions' depends on axioms: [propext,
+ Classical.choice,
+ Quot.sound]
+--- scripts/Schur.lean ---
+'_private.scripts.Schur.0.SchurCheck.conditional_kernel' depends on axioms: [propext, Classical.choice, Quot.sound]
+--- scripts/check_examples.py ---
+Schur complement entries: 35856
+averaged pin inequalities: 1440
+common product bounds: 90720
+conditioning masses: 3984
+dead gates: 120
+forced gates: 3984
+live gates with changed conditional bias: 3984
+one-point equations: 59040
+random pin configurations: 737280
+states: 11520
+states revisiting a switch from a pin: 6192
+states with internal cycles: 5760
+wiring and pin layout pairs: 1440
+wirings: 720
+Jensen control (0 1 2): E[r^2] = 5/8 > E[r]^2 = 9/16
+Different targets: both fixed with probability 1/2 > product 1/4
+Two-point control: P(no return by step 2), fixed = 0, redrawn = 1/4
+All finite checks passed.
+Checked 7 public targets, 7 independent restatements, consumer projections, Schur-complement kernel, and exact finite enumerations.
+Starting module, declaration and interface audit
+Challenge has 54 local entries and 54 distinct kernel names.
+Solution has 2197 local entries and 2193 distinct kernel names.
+Checked module inventory for all 88 solution modules.
+Solution implementation details for 3 recursive definitions.
+Solution logical closure 50238.
+Solution checked all 2193 kernel declarations, including 1557 theorems and 545 definitions.
+Toth34.pairMass_le_tail closure 8403, local 5, axioms #[Quot.sound, Classical.choice, propext].
+Toth34.clock_construction closure 47469, local 228, axioms #[Quot.sound, Classical.choice, propext].
+Toth34.lattice_action closure 38517, local 111, axioms #[Quot.sound, Classical.choice, propext].
+Toth34.cycle_fraction closure 36711, local 50, axioms #[Quot.sound, Classical.choice, propext].
+Toth34.finite_to_infinite closure 39528, local 293, axioms #[Quot.sound, Classical.choice, propext].
+Closed type of Toth34.three_dimensions is Toth34.Existence (OfNat.ofNat.{0} Nat 3 (instOfNatNat 3)).
+Toth34.three_dimensions closure 42184, local 1645, axioms #[Quot.sound, Classical.choice, propext].
+Closed type of Toth34.four_dimensions is Toth34.Existence (OfNat.ofNat.{0} Nat 4 (instOfNatNat 4)).
+Toth34.four_dimensions closure 42184, local 1645, axioms #[Quot.sound, Classical.choice, propext].
+Challenge definitions implementation details for 0 recursive definitions.
+Challenge definitions logical closure 36677.
+Challenge definitions checked all 47 kernel declarations, including 7 theorems and 40 definitions.
+7 independent statement placeholders, outside the solution.
+40 matching model definitions, including all quantities and quantifiers.
+Matched 7 theorem types and checked their dependencies.
+This diagnostic is separate from comparator export and both kernel replays.
+Completed module, declaration and interface audit in 31.78 s
+Package: 109 files, 560732 bytes. Lean: 93 files, maximum 356 lines.
+Challenge: 271 lines, 13573 bytes. 7 statement slots, none in proof files.
+Solution: 88 modules, all reachable from Solution.
+Lean SHA256   988c2298edfe896b5ccc4f5b320cc4241733af9bf9333bf17ba744242487e229
+Inputs SHA256 c08292ff3fbb1d22df12a1bd3276ca6eeb7ba66e48ec8fde84dc5b864b13d570
+All local Lean checks passed in 263.84 s.
+      264.28 real       127.52 user        86.63 sys
+          2723921920  maximum resident set size
+                   0  average shared memory size
+                   0  average unshared data size
+                   0  average unshared stack size
+            12085788  page reclaims
+              173169  page faults
+                   0  swaps
+                   0  block input operations
+                   0  block output operations
+                   0  messages sent
+                   0  messages received
+                   0  signals received
+               76201  voluntary context switches
+             2077178  involuntary context switches
+          1782072254  instructions retired
+           720496958  cycles elapsed
+            14156280  peak memory footprint
+Ended 2026-12-23T03:18:03.920722Z (elapsed 264.30s, exit 0)

@@ -1,0 +1,18 @@
+Schur complement entries: 35856
+averaged pin inequalities: 1440
+common product bounds: 90720
+conditioning masses: 3984
+dead gates: 120
+forced gates: 3984
+live gates with changed conditional bias: 3984
+one-point equations: 59040
+random pin configurations: 737280
+states: 11520
+states revisiting a switch from a pin: 6192
+states with internal cycles: 5760
+wiring and pin layout pairs: 1440
+wirings: 720
+Jensen control (0 1 2): E[r^2] = 5/8 > E[r]^2 = 9/16
+Different targets: both fixed with probability 1/2 > product 1/4
+Two-point control: P(no return by step 2), fixed = 0, redrawn = 1/4
+All finite checks passed.

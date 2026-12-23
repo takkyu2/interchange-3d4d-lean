@@ -1,0 +1,18 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Toth34.pairMass_le_tail",
+    "Toth34.clock_construction",
+    "Toth34.lattice_action",
+    "Toth34.cycle_fraction",
+    "Toth34.finite_to_infinite",
+    "Toth34.three_dimensions",
+    "Toth34.four_dimensions"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

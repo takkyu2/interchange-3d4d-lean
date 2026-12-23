@@ -1,0 +1,42 @@
+2026-12-23T03:18:04.379456Z (+   0.46s) Local external checker: con-ron --jobs=2 --verified
+2026-12-23T03:18:04.477132Z (+   0.55s) WARNING: Sandbox disabled, this run is not trustworthy.
+2026-12-23T03:18:06.267696Z (+   2.35s) Resolving dependencies
+2026-12-23T03:18:06.267742Z (+   2.35s) Building Challenge
+2026-12-23T03:18:12.828971Z (+   8.91s) ⚠ [6466/6468] Replayed Challenge
+2026-12-23T03:18:12.829066Z (+   8.91s) warning: Challenge.lean:214:8: declaration uses `sorry`
+2026-12-23T03:18:12.829081Z (+   8.91s) warning: Challenge.lean:223:8: declaration uses `sorry`
+2026-12-23T03:18:12.829086Z (+   8.91s) warning: Challenge.lean:239:8: declaration uses `sorry`
+2026-12-23T03:18:12.829089Z (+   8.91s) warning: Challenge.lean:249:8: declaration uses `sorry`
+2026-12-23T03:18:12.829095Z (+   8.91s) warning: Challenge.lean:256:8: declaration uses `sorry`
+2026-12-23T03:18:12.829098Z (+   8.91s) warning: Challenge.lean:263:8: declaration uses `sorry`
+2026-12-23T03:18:12.829100Z (+   8.91s) warning: Challenge.lean:268:8: declaration uses `sorry`
+2026-12-23T03:18:12.831079Z (+   8.91s) Build completed successfully (6468 jobs).
+2026-12-23T03:18:27.047139Z (+  23.12s) Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Toth34.pairMass_le_tail, Toth34.clock_construction, Toth34.lattice_action, Toth34.cycle_fraction, Toth34.finite_to_infinite, Toth34.three_dimensions, Toth34.four_dimensions, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Challenge
+2026-12-23T03:18:27.047316Z (+  23.12s) Building Solution
+2026-12-23T03:18:35.644246Z (+  31.72s) Build completed successfully (6646 jobs).
+2026-12-23T03:19:02.430586Z (+  58.51s) Exporting #[Quot, Quot.mk, Quot.lift, Quot.ind, Toth34.pairMass_le_tail, Toth34.clock_construction, Toth34.lattice_action, Toth34.cycle_fraction, Toth34.finite_to_infinite, Toth34.three_dimensions, Toth34.four_dimensions, propext, Classical.choice, Quot.sound, Nat.add, Nat.sub, Nat.mul, Nat.pow, Nat.gcd, Nat.div, Nat.mod, Nat.beq, Nat.ble, Nat.land, Nat.lor, Nat.xor, Nat.shiftLeft, Nat.shiftRight, String.ofList, Char.ofNat, List, eagerReduce, Nat, String, String.mk, Char, optParam, autoParam, semiOutParam, outParam] from Solution
+2026-12-23T03:19:02.430820Z (+  58.51s) Running con-ron kernel on solution
+2026-12-23T03:19:03.949603Z (+  60.03s) con-ron: 1 inductive blocks modelled in-process: Lean.Syntax (30 generated records, checked by the fold as declarations and not counted as records of the file)
+2026-12-23T03:19:36.388781Z (+  92.47s) con-ron: accepted 48429 declarations (--verified)
+2026-12-23T03:19:36.677020Z (+  92.75s) con-ron kernel accepts the solution
+2026-12-23T03:19:36.677092Z (+  92.75s) Running Lean default kernel on solution
+2026-12-23T03:20:09.762238Z (+ 125.84s) Lean default kernel accepts the solution
+2026-12-23T03:20:09.762396Z (+ 125.84s) Your solution is okay!
+2026-12-23T03:20:09.809973Z (+ 125.89s)       125.86 real       105.26 user        13.89 sys
+2026-12-23T03:20:09.810007Z (+ 125.89s)           3210919936  maximum resident set size
+2026-12-23T03:20:09.810013Z (+ 125.89s)                    0  average shared memory size
+2026-12-23T03:20:09.810017Z (+ 125.89s)                    0  average unshared data size
+2026-12-23T03:20:09.810023Z (+ 125.89s)                    0  average unshared stack size
+2026-12-23T03:20:09.810026Z (+ 125.89s)              1099545  page reclaims
+2026-12-23T03:20:09.810028Z (+ 125.89s)                35998  page faults
+2026-12-23T03:20:09.810034Z (+ 125.89s)                    0  swaps
+2026-12-23T03:20:09.810037Z (+ 125.89s)                    0  block input operations
+2026-12-23T03:20:09.810039Z (+ 125.89s)                    0  block output operations
+2026-12-23T03:20:09.810041Z (+ 125.89s)                    0  messages sent
+2026-12-23T03:20:09.810043Z (+ 125.89s)                    0  messages received
+2026-12-23T03:20:09.810045Z (+ 125.89s)                    0  signals received
+2026-12-23T03:20:09.810047Z (+ 125.89s)               122362  voluntary context switches
+2026-12-23T03:20:09.810050Z (+ 125.89s)               770744  involuntary context switches
+2026-12-23T03:20:09.810055Z (+ 125.89s)             95123531  instructions retired
+2026-12-23T03:20:09.810057Z (+ 125.89s)             44637296  cycles elapsed
+2026-12-23T03:20:09.810067Z (+ 125.89s)              2343368  peak memory footprint
