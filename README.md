@@ -106,10 +106,11 @@ bound to the infinite lattice via `finite_to_infinite`:
    of all space-time cycles that avoid the pin set $P$ can shift the
    conditional bias of a free gate; nevertheless, flipping a single gate whose
    two inputs are free preserves the product of the exposure indicator and the
-   difference of exit probabilities at its two outputs. This yields an exact
+   difference of arrival payoffs at its two fixed outputs. This yields an exact
    conditioned one-point harmonic equation using the original swap probability
-   $\lambda$ at free gates and forced bijections at gates touching $O$, without
-   resampling any clock on revisit.
+   $\lambda$ at free gates and the realized bijection at every other gate (whose
+   choice is immaterial when both inputs lie in $O$), without resampling any
+   clock on revisit.
 3. **Signed zero-sum interpolation and multiscale spatial averaging.** For a
    test set $T$ and an independent auxiliary field $F$ of failure pins, the
    zero-sum signed difference $S = \mathbf 1_T - (|T|/|F|)\mathbf 1_F$ lets us
@@ -211,13 +212,26 @@ $i = 1$ in Ioffe–Tóth Conjecture 1(ii)) is also checked independently in
   proves the existence of infinite cycles for $d \ge 5$ (formalized
   independently for $d \ge 5$ by S. Armstrong and A. Bou-Rabee,
   Palomar entry `PALOMAR-2026-11-04-000011` v1).
+* **AI agents of the SauersML project (2026)**, *Random stirring has infinite
+  cycles from three dimensions on*
+  ([GitHub preprint, December 2026, revision `7ca0c05398cc`](https://github.com/SauersML/group-approximation/blob/7ca0c05398cc04ad96a16f78c1e3b675fbd78332/papers/random-stirring/random-stirring.pdf)):
+  concurrent preprint stating infinite-volume existence for $d \ge 3$ via
+  cube-boundary hitting probabilities (which by itself gives no lower bound on
+  cycle lengths proportional to volume on periodic tori), together with an
+  entropy-based simultaneous pin-avoidance bound for deterministic pins. Here we
+  directly prove a volume-independent lower bound on the periodic-torus
+  two-point pair mass in dimensions $d \in \lbrace 3, 4 \rbrace$ and transfer it
+  to $\mathbb Z^d$.
 * **OpenAI (2026)**, *Spontaneous magnetization in the quantum Heisenberg
   ferromagnet*
-  ([OpenAI Math Release, September 24, 2026](https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026)):
+  ([OpenAI Math Release, September 24, 2026](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf))
+  and *The spherical magnetization law for the three-dimensional quantum
+  Heisenberg ferromagnet*
+  ([OpenAI Math Release, October 5, 2026](https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-spherical-magnetization-law-for-the-three-dimensional-quantum-Heisenberg-ferromagnet-October-5-2026/spherical-magnetization.pdf)):
   methodological background for the pin induction, adaptive exposure, sparse
-  obstacle geometry, and two-end dissipation in the weighted loop model (cycle
-  weight 2). No theorem or loop-weighted estimate from that preprint is assumed
-  here.
+  obstacle geometry, two-end dissipation, and weighted random-pin / ghost-slot
+  torus construction in the cycle-weighted loop model (cycle weight 2). No
+  theorem or loop-weighted estimate from those preprints is assumed here.
 * **K. Misaki (2026)**, *Absence of Infinite and Macroscopic Cycles in Random
   Interchange on the Square Lattice*
   ([Hexagon 2612.06176v2](https://hexagonmath.org/2612.06176v2),

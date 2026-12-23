@@ -30,7 +30,7 @@
       ],
       "type": "original-proof",
       "relationship": "other",
-      "note": "Original proof of the existence of infinite cycles at the origin and positive macroscopic pair mass on periodic tori for unweighted random interchange at all sufficiently large fixed real times in dimensions three and four. The argument constructs a discrete-time Bernoulli circuit approximation, proves simultaneous unweighted pin-avoidance bounds via product-measure adaptive exposure and switch-port coupling of random pins, establishes a conditioned one-point harmonic equation after exposing unpinned cycles, controls two-end dissipation via a signed zero-sum interpolation against a common multiscale spatial average over sparse obstacles, removes the small-missed-mass hypothesis by finite induction and real-parameter continuation in the mean pin count, passes to the continuous-time Poisson limit at fixed volume, and transfers the torus lower bound to the infinite lattice. The complete mathematical roadmap is documented in docs/Proof.md."
+      "note": "Self-contained proof of the existence of infinite cycles at the origin and positive macroscopic pair mass on periodic tori for unweighted random interchange at all sufficiently large fixed real times in dimensions three and four (distinct from concurrent infinite-volume boundary-hitting arguments; establishes the periodic-torus two-point pair-mass lower bound directly and transfers it to ℤ^d). The argument constructs a discrete-time Bernoulli circuit approximation, proves simultaneous unweighted pin-avoidance bounds via product-measure adaptive exposure and switch-port coupling of random pins, establishes a conditioned one-point harmonic equation after exposing unpinned cycles, controls two-end dissipation via a signed zero-sum interpolation against a common multiscale spatial average over sparse obstacles, removes the small-missed-mass hypothesis by finite induction and real-parameter continuation in the mean pin count, passes to the continuous-time Poisson limit at fixed volume, and transfers the torus lower bound to the infinite lattice. The complete mathematical roadmap is documented in docs/Proof.md."
     },
     {
       "title": "Improved lower bound on the thermodynamic pressure of the spin 1/2 Heisenberg ferromagnet",
@@ -68,15 +68,37 @@
       "note": "Establishes the existence of infinite cycles in the random interchange process in dimensions d ≥ 5. No result from this paper is assumed."
     },
     {
+      "title": "Random stirring has infinite cycles from three dimensions on",
+      "authors": [
+        "AI agents of the SauersML project"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://github.com/SauersML/group-approximation/blob/7ca0c05398cc04ad96a16f78c1e3b675fbd78332/papers/random-stirring/random-stirring.pdf",
+      "location": "GitHub preprint (December 2026), revision 7ca0c05398cc, Theorems 1–2 and Proposition 4",
+      "note": "Concurrent preprint stating infinite-volume existence of infinite cycles for d ≥ 3 via cube-boundary hitting probabilities (which by itself does not yield volume-proportional cycle lengths on periodic tori), together with a relative-entropy product bound for deterministic pins. No result from that preprint is assumed here."
+    },
+    {
       "title": "Spontaneous magnetization in the quantum Heisenberg ferromagnet",
       "authors": [
         "OpenAI"
       ],
       "type": "paper",
       "relationship": "background",
-      "id": "https://github.com/openai/math/tree/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026",
+      "id": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/Spontaneous-magnetization-in-the-quantum-Heisenberg-ferromagnet-September-24-2026/paper.pdf",
       "location": "OpenAI Math Release, September 24, 2026, Sections 1–7",
       "note": "Methodological background for the pin induction, adaptive exposure, sparse obstacle geometry, and two-end dissipation framework in the cycle-weighted loop representation of the quantum Heisenberg ferromagnet (cycle weight 2). Here the unweighted (cycle weight 1) interchange process is treated directly via product-measure exposure, switch-port pin coupling, signed zero-sum interpolation, and a common multiscale average; no quantum magnetization theorem or loop-weighted estimate from that preprint is assumed."
+    },
+    {
+      "title": "The spherical magnetization law for the three-dimensional quantum Heisenberg ferromagnet",
+      "authors": [
+        "OpenAI"
+      ],
+      "type": "paper",
+      "relationship": "background",
+      "id": "https://github.com/openai/math/blob/231fff3d84657fd4e36282e32c099d048bbe6b68/preprints/The-spherical-magnetization-law-for-the-three-dimensional-quantum-Heisenberg-ferromagnet-October-5-2026/spherical-magnetization.pdf",
+      "location": "OpenAI Math Release, October 5, 2026, Section 3",
+      "note": "Methodological background for the weighted random-pin / ghost-slot three-dimensional torus construction (cycle weight 2, even side lengths, pin probability at least N^(-5/2)). Here the clock law is unweighted and independent of all pins, reducing the mean pin count to a volume-independent constant; no result from that preprint is assumed."
     },
     {
       "title": "Absence of Infinite and Macroscopic Cycles in Random Interchange on the Square Lattice",

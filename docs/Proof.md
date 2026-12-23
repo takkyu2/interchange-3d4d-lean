@@ -305,28 +305,32 @@ conditional probability of reaching $T$ after taking at least one step.
 ### Exact local harmonic equation
 
 Although conditioning on $O$ can alter the bias of a gate whose two inputs both
-lie outside $O$, if its two outputs have distinct exit probabilities then
-neither path to $P$ can return to the gate's inputs; hence flipping the gate
-leaves both $O$ and the difference of exit probabilities at its two fixed
-outputs unchanged ([`Flip.gap_eq`](../Toth34/Gate.lean#L42)). Averaging over
-the gate yields an exact one-point harmonic equation
-([`Switch.harmonic`](../Toth34/Gate.lean#L99)): at a gate with both inputs free,
-the effective operator averages the identity and the swap with weights
-$1 - \lambda$ and $\lambda$; at a gate with one input in $O$, the free input
-follows the realized forced bijection; at a gate with both inputs in $O$, both
-exit probabilities vanish. (An independent check in
-[`scripts/Schur.lean`](../scripts/Schur.lean#L204) also verifies the equivalent
-matrix Schur-complement and Cramer's-rule identity on finite circuits, and
+lie outside $O$, for any realized configuration $\omega$ with $B_{\pi_\omega, P} = O$,
+if the two outputs of that gate have distinct arrival payoffs then neither path
+to $P$ can return to the gate's inputs; hence flipping the gate leaves both
+$\mathbf 1_{\lbrace B_{\pi, P} = O \rbrace}$ and the difference of arrival payoffs at its
+two fixed outputs unchanged ([`Flip.gap_eq`](../Toth34/Gate.lean#L42)). Averaging
+over the gate in the underlying product measure yields an exact one-point
+harmonic equation ([`Switch.harmonic`](../Toth34/Gate.lean#L99)): at a gate with
+both inputs free, the effective operator averages the identity and the swap with
+weights $1 - \lambda$ and $\lambda$; at a gate with one input in $O$, the free
+input follows the realized forced bijection; at a gate with both inputs in $O$,
+both exit probabilities vanish (so the choice of bijection is immaterial). (An
+independent check in [`scripts/Schur.lean`](../scripts/Schur.lean#L204) also
+verifies the equivalent matrix Schur-complement and Cramer's-rule identity on
+arbitrary finite circuits, and
 [`scripts/check_examples.py`](../scripts/check_examples.py) checks all 11,520
-states across all 720 six-wire circuits in exact integer arithmetic.)
+states across all 720 output permutations of three binary switches on six wires
+with two pin layouts and fixed rational biases in exact arithmetic.)
 
 ### Two-end energy identity
 
 Let $C_+$ and $C_-$ denote the propagations over the first $n$ complete sweeps
 and the reversed last $n$ complete sweeps of one period, where $2n \le J$ and
-$u \le n \lambda \le 2u$. Because every intermediate sweep is doubly stochastic
-and symmetric (hence does not increase $\ell^2$ norm),
-[`Circuit.both_ends`](../Toth34/PeriodEnergy.lean#L73) proves
+$u \le n \lambda \le 2u$. Because every single-gate operator is self-adjoint and
+doubly stochastic (so every phase list $l$ satisfies
+$\mathcal H_l^* = \mathcal H_{l^{\mathrm{rev}}}$ and does not increase the
+$\ell^2$ norm), [`Circuit.both_ends`](../Toth34/PeriodEnergy.lean#L73) proves
 
 ```math
 \sum_{x \in T} v(x) + \lVert f \rVert_2^2 - m \le \langle f, v \rangle \le \frac{1}{2}\bigl(\lVert C_+ f \rVert_2^2 + \lVert C_- f \rVert_2^2\bigr).
