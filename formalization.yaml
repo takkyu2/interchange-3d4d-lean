@@ -2,7 +2,7 @@
   "version": "v0.4",
   "project": {
     "name": "Infinite and Macroscopic Cycles in Random Interchange in Dimensions Three and Four",
-    "description": "We prove that for the unweighted random interchange process (random stirring) on the integer lattice ℤ^d in dimensions d = 3 and d = 4—starting from the identity permutation with independent rate-one Poisson clocks on undirected nearest-neighbor edges and unit cycle weight—there exists a finite positive time threshold s₀(d) such that for every real time s ≥ s₀(d), the origin lies on an infinite cycle with strictly positive probability under iteration of the single frozen permutation π_s, and the expected sum of squared cycle-volume fractions on the periodic torus (ℤ/Nℤ)^d has a strictly positive lower limit as N runs over all integers ≥ 3. In particular, two independent uniformly chosen torus sites belong to the same cycle with probability bounded uniformly away from zero along all large integer side lengths. The formalization also verifies the infinite-volume clock construction (independent mean-s Poisson bond counts, exact chronological edge-word probabilities, almost-sure local chronological layer action on finite closed sets, coordinatewise measurability, almost-sure bijectivity, and convergence of fixed-cutoff return tails), the identity equating the two-point cycle-sharing probability with the expected sum of squared cycle-volume fractions, and the finite-to-infinite transfer bound liminf_N E_{N,s}[∑_C (|C|/N^d)²] ≤ Pr_{ℤ^d,s}(∀ n ≥ 1, π_s^n(0) ≠ 0) in dimensions 1 ≤ d ≤ 4. All seven comparison targets are formally proved from first principles in Lean 4.36.0 and independently verified by both Lean's default kernel and con-ron.",
+    "description": "We prove that for the unweighted random interchange process (random stirring) on the integer lattice ℤ^d in dimensions d = 3 and d = 4 (starting from the identity permutation with independent rate-one Poisson clocks on undirected nearest-neighbor edges and unit cycle weight), there exists a finite positive time threshold s₀(d) such that for every real time s ≥ s₀(d), the origin lies on an infinite cycle with strictly positive probability under iteration of the single frozen permutation π_s, and the expected sum of squared cycle-volume fractions on the periodic torus (ℤ/Nℤ)^d has a strictly positive lower limit as N runs over all integers ≥ 3. In particular, two independent uniformly chosen torus sites belong to the same cycle with probability bounded uniformly away from zero along all sufficiently large integer side lengths. The formalization also verifies the infinite-volume clock construction in dimensions d ≤ 4 (independent mean-s Poisson bond counts, exact chronological edge-word probabilities, almost-sure local chronological layer action on finite closed sets, coordinatewise measurability, almost-sure bijectivity, and convergence of fixed-cutoff return tails), the identity equating the two-point cycle-sharing probability with the expected sum of squared cycle-volume fractions, and the finite-to-infinite transfer bound liminf_N E_{N,s}[∑_C (|C|/N^d)²] ≤ Pr_{ℤ^d,s}(∀ n ≥ 1, π_s^n(0) ≠ 0) in dimensions 1 ≤ d ≤ 4. All seven comparison targets are formally proved from first principles in Lean 4.36.0 and independently verified by both Lean's default kernel and con-ron.",
     "authors": [
       {
         "name": "Kou Misaki",
@@ -106,14 +106,14 @@
   ],
   "related_formalizations": [
     {
-      "id": "https://github.com/takkyu2/square-interchange-lean",
+      "id": "https://github.com/takkyu2/square-interchange-lean/tree/fa79b21d60c40fdb39bb2cdc9e3cd5138e1dccad",
       "relationship": "adapts",
-      "note": "Companion Apache-2.0 formalization in dimension two from which the clock-layer, finite-product, and torus-translation infrastructure in Toth34/ and the local interface diagnostic in scripts/Interface.lean were adapted for dimensions up to four."
+      "note": "Companion Apache-2.0 formalization in dimension two from which the clock-layer, finite-product, and torus-translation infrastructure in Toth34/ and the local interface diagnostic in scripts/Interface.lean were adapted for dimensions d ≤ 4."
     },
     {
       "id": "https://github.com/scottnarmstrong/elboim-sly/tree/3191c5f9c55c0662ee0bc92b8c79ff27f22f7d46",
       "relationship": "independent",
-      "note": "Palomar entry PALOMAR-2026-11-04-000011 (version 1), formalizing the Elboim–Sly theorem in dimensions at least five. No code is reused."
+      "note": "Palomar entry PALOMAR-2026-11-04-000011 (version 1) by Scott Armstrong and Ahmed Bou-Rabee, formalizing the Elboim–Sly theorem in dimensions at least five. No code is reused."
     }
   ],
   "classification": {

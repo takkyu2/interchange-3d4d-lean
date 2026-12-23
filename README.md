@@ -17,7 +17,8 @@ same fixed time $s$, the probability that two independent uniformly chosen
 vertices lie in the same cycle remains bounded uniformly away from zero along
 all sufficiently large integer side lengths $N \ge 3$. Consequently, macroscopic
 cycles occupying a fixed positive fraction of the torus volume occur with
-positive limiting probability.
+probability bounded uniformly away from zero along all sufficiently large
+integer side lengths.
 
 For each $d \in \{3, 4\}$, there exists a finite positive threshold $s_0(d) > 0$
 such that for **every real** $s \ge s_0(d)$,
@@ -95,7 +96,7 @@ bound to the infinite lattice via `finite_to_infinite`:
    time mesh of $J$ complete sweeps over all torus bonds, with each gate
    swapping independently with probability $\lambda = 1 - e^{-s/J}$.
    Independent Bernoulli "pins" are placed at phase zero with real mean count
-   $N \in [0, V]$ without altering the swap law. Using an adaptive
+   $\nu \in [0, V]$ without altering the swap law. Using an adaptive
    product-measure exposure argument and representing random pins as additional
    two-way switches attached to external ports, the probability that every site
    in a test set $T$ misses the pins is bounded by $r^{|T|}$, where $r$ is the
@@ -121,13 +122,13 @@ bound to the infinite lattice via `finite_to_infinite`:
    Because the same multiscale average handles both signs of $S$, the identical
    one-point bound serves both pin addition and pin thinning.
 4. **Finite induction, real-parameter continuation, and first-moment recovery.**
-   Under the bootstrap assumption $q(N) = \Pr(|B_{\mathcal R_N}| > \delta V) \le \delta / 8$,
+   Under the bootstrap assumption $q(\nu) = \Pr(|(B_{\mathcal R_\nu})_0| > \delta V) \le \delta / 8$,
    a finite induction on the number of unpinned sites bounds sparse missed-mass
-   events by $p^{|A|}$. Thinning $\mathcal R_N$ into two independent fields then
-   improves $q(N)$ strictly below $\delta / 8$. Because $q(N)$ is continuous
-   in the real mean pin count $N \in [N_0, V]$ and satisfies $q(V) = 0$, the
-   bootstrap assumption is removed down to a volume-independent constant $N_0$,
-   and a first-moment union bound gives
+   events by $p^{|A|}$. Thinning $\mathcal R_\nu$ into two independent fields
+   then improves $q(\nu)$ strictly below $\delta / 8$. Because $q(\nu)$ is
+   continuous in the real mean pin count $\nu \in [N_0, V]$ and satisfies
+   $q(V) = 0$, the bootstrap assumption is removed down to a volume-independent
+   constant $N_0$, and a first-moment union bound gives
    $\mathbb E\sum_C (|C| / V)^2 \ge 1 / (2 N_0)$.
 5. **Time-mesh limit and transfer to the infinite lattice.** Because the
    threshold $s_0 = 8u$ and pin count $N_0$ are fixed before the volume and mesh
@@ -183,8 +184,9 @@ zero-one law), sharp large-time asymptotics for $\theta(d, s)$, bounds on
 higher-ranked cycles ($i \ge 2$), a Poisson–Dirichlet limiting law for ranked
 cycle lengths, or winding estimates. Because $\sum_C (|C|/V)^2 \le p_{1,N} \le \varepsilon + \mathbf 1_{\{p_{1,N} \ge \varepsilon\}}$,
 a positive lower limit $a > 0$ for the pair probability immediately implies
-$\liminf_{N \to \infty} \Pr_{N,s}(p_{1,N} \ge \varepsilon) \ge a / 4$ for every
-$0 < \varepsilon \le a / 4$; this downstream implication (for the first rank
+$\liminf_{N \to \infty} \Pr_{N,s}(p_{1,N} \ge \varepsilon) \ge a - \varepsilon$
+for every $\varepsilon > 0$ (and in particular $\ge a / 4$ for every
+$0 < \varepsilon \le a / 4$); this downstream implication (for the first rank
 $i = 1$ in Ioffe–Tóth Conjecture 1(ii)) is also checked independently in
 [`scripts/Projection.lean`](scripts/Projection.lean#L146).
 
@@ -275,7 +277,7 @@ clock-layer, finite-product, and torus-translation modules in `Toth34/` and the
 local interface inspection script were adapted from the author's companion
 Apache-2.0 repository
 [`square-interchange-lean`](https://github.com/takkyu2/square-interchange-lean)
-and extended to arbitrary dimension $d \le 4$. The checks recorded here
+and extended to general dimensions $d \le 4$. The checks recorded here
 constitute a local self-assessment rather than independent peer review.
 
 Citation metadata is provided in [CITATION.cff](CITATION.cff), and

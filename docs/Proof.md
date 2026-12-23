@@ -128,10 +128,11 @@ gate on a subsequent period always reads the same realized switch value.
 Given a set of space-time pins $P$, let $B_P$ denote the union of all cycles in
 the circuit that never visit $P$. Because $B_P$ is invariant under the circuit
 permutation, every phase slice $(B_P)_i$ has the same cardinality; set
-$z_P = |(B_P)_0| / V$. For a real parameter $N \in [0, V]$, let $\mathcal R_N$
-be the independent Bernoulli field placing a pin at each phase-zero vertex with
-probability $N / V$, without reweighting the clock law. Define
-$$q(N) = \Pr(z_{\mathcal R_N} > \delta), \qquad G(P) = \{z_P \le \delta\}.$$
+$z_P = |(B_P)_0| / V$. For a real mean pin count $\nu \in [0, V]$, let
+$\mathcal R_\nu$ be the independent Bernoulli field placing a pin at each
+phase-zero vertex with probability $\nu / V$, without reweighting the clock
+law. Define
+$$q(\nu) = \Pr(z_{\mathcal R_\nu} > \delta), \qquad G(P) = \{z_P \le \delta\}.$$
 
 For any deterministic pin set $E$, independent Bernoulli pin field $R$, and
 nonempty test set $T$ contained in a single phase slice, we bound the
@@ -185,35 +186,39 @@ then the averaged one-point return probability satisfies $r \le \rho / 2$.
 
 Given `Deck.OnePoint`, four elementary steps close the finite-volume lower bound:
 
-1. **Pin addition by finite induction.** Fix $N$ with $q(N) \le \delta / 8$.
-   Inducting on the number of unpinned space-time wires proves that for every
-   deterministic pin set $E$ and sparse test set $T$,
-   $$\Pr\bigl(G(E \cup \mathcal R_N),\ T \subseteq B_{E \cup \mathcal R_N}\bigr) \le p^{|T|}. \tag{II}$$
+1. **Pin addition by finite induction.** Fix $\nu \in [0, V]$ with
+   $q(\nu) \le \delta / 8$. Inducting on the number of unpinned space-time
+   wires proves that for every deterministic pin set $E$ and sparse test set
+   $T$,
+   $$\Pr\bigl(G(E \cup \mathcal R_\nu),\ T \subseteq B_{E \cup \mathcal R_\nu}\bigr) \le p^{|T|}. \tag{II}$$
    When $T$ is nonempty and not contained in $E$, introducing an independent
    failure field $F$ of mean $K = 1024 |T| / p$ enlarges the pin set so that
    the inductive hypothesis verifies (I) for every deterministic extra pin $U$
-   and yields $r \le p / 2$. On the event $G(E \cup \mathcal R_N)$, the missed
+   and yields $r \le p / 2$. On the event $G(E \cup \mathcal R_\nu)$, the missed
    phase slice has size $j \le \delta V$, so $F$ avoids it with conditional
-   probability $(1 - K / V)^j \ge e^{-2 K \delta} \ge 2^{-|T|}$. Combining this
-   cost with `random_power` yields $(p / 2)^{|T|} / 2^{-|T|} = p^{|T|}$
+   probability $(1 - K / V)^j \ge e^{-2 K \delta} \ge 2^{-|T|}$ (whenever
+   $2 K \le V$). Combining this cost with `random_power` yields
+   $(p / 2)^{|T|} / 2^{-|T|} = p^{|T|}$
    ([`AddPins.bootstrap`](../Toth34/AddPins.lean#L135)).
-2. **Pin thinning.** For $N_0 \le N \le V$ with $2 N_0 \le V$, decompose
-   $\mathcal R_N$ as the independent union of a Bernoulli field of intensity
-   $(N - N_0) / (V - N_0)$ and a failure field $F$ of intensity $N_0 / V$.
+2. **Pin thinning.** For $N_0 \le \nu \le V$ with $2 N_0 \le V$, decompose
+   $\mathcal R_\nu$ as the independent union of a Bernoulli field of intensity
+   $(\nu - N_0) / (V - N_0)$ and a failure field $F$ of intensity $N_0 / V$.
    Applying `Deck.OnePoint` at $\rho = \delta$ and $m = m_*$ with (II)
-   supplying (I), while keeping all of $\mathcal R_N$ in the simultaneous test,
-   bounds $\Pr(T \subseteq B_{\mathcal R_N}) \le (\delta / 2)^{m_*}$ for every
-   sparse phase-zero test $T$ of size $m_*$ ([`Thin.small_misses`](../Toth34/Thin.lean#L43)).
+   supplying (I), while keeping all of $\mathcal R_\nu$ in the simultaneous
+   test, bounds $\Pr(T \subseteq B_{\mathcal R_\nu}) \le (\delta / 2)^{m_*}$
+   for every sparse phase-zero test $T$ of size $m_*$
+   ([`Thin.small_misses`](../Toth34/Thin.lean#L43)).
 3. **Uniform sampling and real-parameter continuation.** Sampling $m_*$ vertices
    uniformly with replacement at phase zero, the probability of collision or
    sparsity failure is at most $\delta^{m_*} / 2$ for all sufficiently large
-   $N$. On $\{z_{\mathcal R_N} > \delta\}$, all $m_*$ samples therefore land in
-   $B_{\mathcal R_N}$ and form a sparse set with conditional probability at
-   least $\delta^{m_*} / 2$, forcing
-   $$q(N) \le 2 \cdot 2^{-m_*} < \frac{\delta}{8}.$$
-   Since $q(N)$ is a finite polynomial (hence continuous) in the real mean count
-   $N \in [N_0, V]$ and satisfies $q(V) = 0$, the intermediate value theorem
-   rules out $q(N_0) \ge \delta / 8$ ([`Continuity.continuation`](../Toth34/Continuity.lean#L75)).
+   torus side lengths $N$. On $\{z_{\mathcal R_\nu} > \delta\}$, all $m_*$
+   samples therefore land in $(B_{\mathcal R_\nu})_0$ and form a sparse set with
+   conditional probability at least $\delta^{m_*} / 2$, forcing
+   $$q(\nu) \le 2 \cdot 2^{-m_*} < \frac{\delta}{8}.$$
+   Since $q(\nu)$ is a finite polynomial (hence continuous) in the real mean pin
+   count $\nu \in [N_0, V]$ and satisfies $q(V) = 0$, the intermediate value
+   theorem rules out $q(N_0) \ge \delta / 8$
+   ([`Continuity.continuation`](../Toth34/Continuity.lean#L75)).
 4. **First-moment recovery of pair mass.** Because $0 \le z \le 1$,
    $\mathbb E[z_{\mathcal R_{N_0}}] \le \delta + q(N_0) \le 1/2$. For a fixed
    clock realization, a cycle of length $j$ hits $\mathcal R_{N_0}$ with
@@ -254,20 +259,22 @@ conditional probability of reaching $T$ after taking at least one step.
   Retaining $\lVert f \rVert_2^2 - m$ is essential to cancel the initial norm in
   the interpolation below.
 * **Signed zero-sum interpolation and sweep dissipation.** On the good event
-  where $k = |F| \in [K/2, 2K]$ and $F \cap T = \varnothing$, set $b = m / k \le 1$
-  and $S = \mathbf 1_T - b \mathbf 1_F$. Along either end's $j$-sweep
-  propagation $C_j$, define
+  where $k = |F| \ge K / 2$, $F \cap T = \varnothing$, and $F$ is wide
+  (`Spatial.failureOK`), set $b = m / k \le 1$ and
+  $S = \mathbf 1_T - b \mathbf 1_F$. Along either end's $j$-sweep propagation
+  $C_j$, define
   $$W_j = C_j\bigl(f + (j/n - 1) S\bigr), \qquad W'_j = W_j + \frac{1}{n} C_j S.$$
-  Then $\lVert W_0 \rVert_2^2 = \lVert f \rVert_2^2 - m + m^2 / k$,
+  Then $\lVert W_0 \rVert_2^2 = \lVert f \rVert_2^2 - m + m^2 / k \le \lVert f \rVert_2^2 - m + 2 m^2 / K$,
   $W_n = C_\pm f$, and
   $$\lVert W'_j \rVert_2^2 - \lVert W_j \rVert_2^2 \le \frac{2}{n}\langle C_j S, W'_j \rangle$$
   ([`Toth34/Interpolate.lean`](../Toth34/Interpolate.lean)). Because
   $\sum_x S(x) = 0$, we may subtract any spatial constant $z \in [0, 1]$ from
   $W'_j$ inside the inner product ([`Toth34/Source.lean`](../Toth34/Source.lean),
-  [`Toth34/Signal.lean`](../Toth34/Signal.lean)). During a sweep in which no
-  realized swap fires, the obstacle slice of $O$ is stationary and the $\ell^2$
-  dissipation of the sweep is at least $\lambda D(W'_j) / 10$, where $D$ is the
-  Dirichlet energy over edges with both endpoints free
+  [`Toth34/Signal.lean`](../Toth34/Signal.lean)). Under $\lambda \le 1 / 128$
+  and $M \lambda \le 1$, during a sweep in which no realized swap fires, the
+  obstacle slice of $O$ is stationary and the $\ell^2$ dissipation of the sweep
+  is at least $\lambda D(W'_j) / (2 + 8 M \lambda) \ge \lambda D(W'_j) / 10$,
+  where $D$ is the Dirichlet energy over edges with both endpoints free
   ([`Toth34/Heat.lean`](../Toth34/Heat.lean),
   [`Toth34/Dirichlet.lean`](../Toth34/Dirichlet.lean)). Sweeps with at least one
   realized swap occur with unconditional probability at most $M \lambda$ and are
@@ -285,10 +292,12 @@ conditional probability of reaching $T$ after taking at least one step.
 ## 6. Volume-independent multiscale spatial averaging in dimensions three and four
 
 Fix a large integer scale ratio $B \ge \max(100000,\, 81^4 \cdot 320^2,\, 8^{111})$,
-and for any integer side length $N \ge 1000$ choose the top scale $H$ satisfying
+and for any integer side length $N \ge 1000$ set
+$H = \lfloor \log_B \lfloor N / 1000 \rfloor \rfloor$, so that
 $1000 B^H \le N < 1000 B^{H+1}$ without restricting $N$ to powers of $B$
 ([`Toth34/Covering.lean`](../Toth34/Covering.lean),
-[`Toth34/Chart.lean`](../Toth34/Chart.lean)). A set is *sparse* if every
+[`Toth34/Chart.lean`](../Toth34/Chart.lean)). Take localization radius $R = B^n$
+(with $n \in \mathbb N$ chosen in Section 7). A set is *sparse* if every
 periodic $\ell^\infty$-ball of radius $B^j$ contains at most $6 \cdot 2^j$
 points, and *wide* if it contains at most $6 \cdot 8^j$ points.
 
@@ -322,17 +331,19 @@ points, and *wide* if it contains at most $6 \cdot 8^j$ points.
   up to the top-level average $z$ at the lattice origin yields a single common
   reference value $z \in [0, 1]$ for all regular centers simultaneously
   ([`Chart.terminal`](../Toth34/Anchor.lean#L109)). When summing $|W(y) - z|^2$
-  over any wide set $A$, the edge-multiplicity growth factor $8$ per scale is
-  beaten by the decay factor $1 / 16$, giving
-  $\sum_{x \in A} a(x)^2 \le \beta D(W)$ in [`Chart.osc_sum`](../Toth34/SumOsc.lean#L65)
-  with $\beta = \mathrm{budget}(B, n)$ independent of the torus volume.
+  over any wide set $A$, applying Cauchy–Schwarz across scales turns the
+  level-$j$ weight into $(1 / 16)^j$, which beats the wide-set edge-multiplicity
+  growth $8^j$ with ratio $8 / 16 = 1 / 2$, giving
+  $\sum_{x \in A} a(x)^2 \le \mathrm{budget}(B, n)\, D(W) \le \beta D(W)$ in
+  [`Chart.osc_sum`](../Toth34/SumOsc.lean#L65) independently of the torus volume.
 * **Concentration and sparsity of random pins and samples.** Using variance
   bounds for Bernoulli counts ([`Toth34/MarkCount.lean`](../Toth34/MarkCount.lean))
   and collision bounds at scale $h = \lfloor H / 2 \rfloor$
   ([`Toth34/Scatter.lean`](../Toth34/Scatter.lean),
-  [`Toth34/Volume.lean`](../Toth34/Volume.lean)), [`Chart.fits`](../Toth34/Fitting.lean#L76)
-  verifies all finite-volume spatial hypotheses for every sufficiently large
-  integer side length $N$.
+  [`Toth34/Volume.lean`](../Toth34/Volume.lean)), [`scales`](../Toth34/Fitting.lean#L30)
+  and [`Chart.fits`](../Toth34/Fitting.lean#L76) verify $R \le N$ and all
+  finite-volume spatial hypotheses (`Room` and `Spatial.Fits`) for every
+  sufficiently large integer side length $N$.
 
 ## 7. Global parameter profile, continuous-time limit, and final assembly
 
