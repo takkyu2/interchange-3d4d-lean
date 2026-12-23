@@ -20,14 +20,14 @@ cycles occupying a fixed positive fraction of the torus volume occur with
 probability bounded uniformly away from zero along all sufficiently large
 integer side lengths.
 
-For each $d \in \{3, 4\}$, there exists a finite positive threshold $s_0(d) > 0$
+For each $d \in \lbrace 3, 4 \rbrace$, there exists a finite positive threshold $s_0(d) > 0$
 such that for **every real** $s \ge s_0(d)$,
 
-$$
+```math
 0 < \liminf_{N \to \infty}
-  \mathbb E_{N,s}\!\left[\sum_C \left(\frac{|C|}{N^d}\right)^2\right]
-\le \Pr_{\mathbb Z^d,s}\!\left(\forall n \ge 1,\ \pi_s^n(0) \ne 0\right).
-$$
+  \mathbb{E}_{N,s}\left[\sum_C \left(\frac{\lvert C \rvert}{N^d}\right)^2\right]
+\le \Pr_{\mathbb{Z}^d,s}\left(\forall n \ge 1,\ \pi_s^n(0) \ne 0\right).
+```
 
 Here $N$ runs over **all integers** $N \ge 3$ (parameterized in Lean by
 $N = L + 3$ with $L \in \mathbb N$). In the finite-volume expectation, each
@@ -55,8 +55,8 @@ uses no unfinished proofs, and depends solely on Lean's three standard axioms
 
 | Theorem in `Challenge.lean` | Summary | Proof |
 | --- | --- | --- |
-| [`pairMass_le_tail`](Challenge.lean#L214) | For any finite window $V$, self-map $\pi$, and cutoff $a \in \mathbb N$, bounds `pairMass V π` by $a / |V|$ plus the fraction of sites in $V$ with no positive return within $a$ steps (using Lean's total division when $V = \varnothing$). | [Cycles](Toth34/Cycles.lean#L44) |
-| [`clock_construction`](Challenge.lean#L223) | For $d \le 4$ and $s > 0$, proves the infinite-volume construction and tail limits, the independent mean-$s$ Poisson law of total bond ring counts, the exact probability $e^{-|F|s} s^{|w|} / |w|!$ of every chronological edge word $w$ on a finite edge set $F$, and the torus cardinalities and finite permutation properties. | [Solution](Solution.lean#L14) |
+| [`pairMass_le_tail`](Challenge.lean#L214) | For any finite window $V$, self-map $\pi$, and cutoff $a \in \mathbb N$, bounds `pairMass V π` by $a / \lvert V \rvert$ plus the fraction of sites in $V$ with no positive return within $a$ steps (using Lean's total division when $V = \varnothing$). | [Cycles](Toth34/Cycles.lean#L44) |
+| [`clock_construction`](Challenge.lean#L223) | For $d \le 4$ and $s > 0$, proves the infinite-volume construction and tail limits, the independent Poisson law of mean $s$ for total bond ring counts, the exact probability $e^{-\lvert F \rvert s} s^{\lvert w \rvert} / \lvert w \rvert!$ of every chronological edge word $w$ on a finite edge set $F$, and the torus cardinalities and finite permutation properties. | [Solution](Solution.lean#L14) |
 | [`lattice_action`](Challenge.lean#L239) | For $d \le 4$ and $s > 0$, proves that almost surely every time layer has distinct ring timestamps and acts bijectively by chronological local transpositions on every finite closed set containing the starting site, and that the layer permutations compose to `lattice s ω`. | [LocalAction](Toth34/LocalAction.lean#L13) |
 | [`cycle_fraction`](Challenge.lean#L249) | For all $d, L \in \mathbb N$ and $s \in \mathbb R$, identifies `pairProb d s L` with the expected sum of squared cycle-volume fractions over distinct cycles, counting fixed points once (with negative Poisson means truncated to zero by `toNNReal`; only $s > 0$ enters the physical theorems). | [Fractions](Toth34/Fractions.lean#L55) |
 | [`finite_to_infinite`](Challenge.lean#L256) | For $1 \le d \le 4$ and $s > 0$, bounds `pairProb d s L` by $a / (L + 3)^d$ plus the torus origin return tail for all $a, L \in \mathbb N$, and proves $\liminf_{L \to \infty} \mathrm{pairProb}(d, s, L) \le \theta(d, s)$. | [Solution](Solution.lean#L28) |
@@ -72,7 +72,7 @@ directly inside the conclusion alongside the two strict positivity bounds.
 
 | Component | Meaning |
 | --- | --- |
-| [Sites, edges, and clocks](Challenge.lean#L50) | Each site $x \in \mathbb Z^d$ is paired with each positive coordinate direction $i \in \mathrm{Fin}\,d$, giving a unique label for every undirected nearest-neighbor bond. |
+| [Sites, edges, and clocks](Challenge.lean#L50) | Each site $x \in \mathbb Z^d$ is paired with each positive coordinate direction $i \in \mathrm{Fin}(d)$, giving a unique label for every undirected nearest-neighbor bond. |
 | [Time layers](Challenge.lean#L71) and [product law](Challenge.lean#L84) | The interval $[0, s]$ is partitioned into $b = \lceil 16s \rceil + 1$ equal layers. Independently across all bonds and layers, each bond receives a Poisson ring count of mean $s / b$ together with independent uniform relative times on $[0, 1]$, with unit cycle weight. |
 | [Torus sites, bonds](Challenge.lean#L92), and [`box`](Challenge.lean#L157) | On a centered box of side length $N = L + 3$, positive coordinate steps wrap periodically across the boundary. Swaps on all $d N^d$ torus bonds are applied in chronological order from the identity, fixing sites outside the box. |
 | [Closed layers](Challenge.lean#L145) and [`lattice`](Challenge.lean#L163) | Each site maps to its eventual value under the coupled torus permutations as $L \to \infty$, falling back to the identity on the null set where stabilization fails so that `lattice` is total. Because at most $2d \le 8$ bonds meet a site, each layer has almost surely finite active components, so `lattice` acts by chronological local transpositions and is almost surely bijective. |
@@ -114,7 +114,7 @@ bound to the infinite lattice via `finite_to_infinite`:
    test set $T$ and an independent auxiliary field $F$ of failure pins, the
    zero-sum signed difference $S = \mathbf 1_T - (|T|/|F|)\mathbf 1_F$ lets us
    subtract a single spatial constant $z \in [0, 1]$ from the interpolated
-   functions at both ends of the period. In dimensions $d \in \{3, 4\}$,
+   functions at both ends of the period. In dimensions $d \in \lbrace 3, 4 \rbrace$,
    multiscale cube averaging over sparse bad-block trees around the exposed
    obstacles $O$ controls the squared deviations from a common top-level
    average $z$ by $\beta D(W)$ uniformly over wide sets for a volume-independent
@@ -124,16 +124,17 @@ bound to the infinite lattice via `finite_to_infinite`:
    pin addition and pin thinning.
 4. **Finite induction, real-parameter continuation, and first-moment recovery.**
    Writing $B_P$ for the union of space-time cycles avoiding a pin set $P$ and
-   $(B_P)_0$ for its phase-zero slice, fix suitable volume-independent levels
+   $B_{P,0}$ for its phase-zero slice, fix suitable volume-independent levels
    $0 < \delta \ll p < 1$. Under the bootstrap assumption
-   $q(\nu) = \Pr(|(B_{\mathcal R_\nu})_0| > \delta V) \le \delta / 8$, a finite
-   induction on the number of unpinned space-time wires bounds sparse
-   missed-mass events by $p^{|A|}$ for every sparse test set $A$. Thinning
-   $\mathcal R_\nu$ into two independent fields then improves $q(\nu)$ strictly
-   below $\delta / 8$. Because $q(\nu)$ is continuous in the real mean pin count
-   $\nu \in [N_0, V]$ and satisfies $q(V) = 0$, the bootstrap assumption is
-   removed down to a volume-independent constant $N_0$, and a first-moment union
-   bound gives $\mathbb E\sum_C (|C| / V)^2 \ge 1 / (2 N_0)$.
+   $q(\nu) = \Pr(\lvert B_{\mathcal R_\nu, 0} \rvert > \delta V) \le \delta / 8$,
+   a finite induction on the number of unpinned space-time wires bounds sparse
+   missed-mass events by $p^{\lvert A \rvert}$ for every sparse test set $A$.
+   Thinning $\mathcal R_\nu$ into two independent fields then improves $q(\nu)$
+   strictly below $\delta / 8$. Because $q(\nu)$ is continuous in the real mean
+   pin count $\nu \in [N_0, V]$ and satisfies $q(V) = 0$, the bootstrap
+   assumption is removed down to a volume-independent constant $N_0$, and a
+   first-moment union bound gives
+   $\mathbb E\sum_C (\lvert C \rvert / V)^2 \ge 1 / (2 N_0)$.
 5. **Time-mesh limit and transfer to the infinite lattice.** Because the time
    threshold $s_0 > 0$ and pin count $N_0$ are fixed before the volume and mesh
    limits, refining the time mesh at fixed $(s, L)$ transfers the bound
@@ -169,7 +170,7 @@ bound to the infinite lattice via `finite_to_infinite`:
 * [Risk](Toth34/Risk.lean#L93), [Shell](Toth34/Shell.lean#L165),
   [Anchor](Toth34/Anchor.lean#L109), [SumOsc](Toth34/SumOsc.lean#L65), and
   [Fitting](Toth34/Fitting.lean#L76) prove the sparse-obstacle probability bound
-  and the common multiscale spatial average in dimensions $d \in \{3, 4\}$.
+  and the common multiscale spatial average in dimensions $d \in \lbrace 3, 4 \rbrace$.
 * [Powers](Toth34/Powers.lean#L77), [Physical](Toth34/Physical.lean#L111),
   [MeshTime](Toth34/MeshTime.lean#L83),
   [Conclusion](Toth34/Conclusion.lean#L17), and [Solution](Solution.lean#L33)
@@ -182,13 +183,13 @@ guide covering all eighty-seven implementation modules under `Toth34/`.
 ## Scope and background
 
 The formalization provides a finite, non-optimized threshold $s_0(d) > 0$ for
-each $d \in \{3, 4\}$. It does not assert uniqueness of a critical time,
+each $d \in \lbrace 3, 4 \rbrace$. It does not assert uniqueness of a critical time,
 almost-sure existence of an infinite cycle somewhere on $\mathbb Z^d$ (a
 zero-one law), sharp large-time asymptotics for $\theta(d, s)$, bounds on
 higher-ranked cycles ($i \ge 2$), a Poisson–Dirichlet limiting law for ranked
-cycle lengths, or winding estimates. Writing $p_{1,N} = \max_C |C| / N^d$ for
+cycle lengths, or winding estimates. Writing $p_{1,N} = \max_C \lvert C \rvert / N^d$ for
 the largest cycle-volume fraction on the torus, the elementary bound
-$\sum_C (|C|/N^d)^2 \le p_{1,N} \le \varepsilon + \mathbf 1_{\{p_{1,N} \ge \varepsilon\}}$
+$\sum_C (\lvert C \rvert / N^d)^2 \le p_{1,N} \le \varepsilon + \mathbf 1_{\lbrace p_{1,N} \ge \varepsilon \rbrace}$
 shows that a positive lower limit $a > 0$ for the pair probability immediately
 implies $\liminf_{N \to \infty} \Pr_{N,s}(p_{1,N} \ge \varepsilon) \ge a - \varepsilon$
 for every $\varepsilon > 0$ (and in particular $\ge a / 4$ for every
@@ -199,7 +200,7 @@ $i = 1$ in Ioffe–Tóth Conjecture 1(ii)) is also checked independently in
 * **B. Tóth (1993)**, *Improved lower bound on the thermodynamic pressure of the
   spin 1/2 Heisenberg ferromagnet*, Lett. Math. Phys. **28**, 75–84
   ([DOI](https://doi.org/10.1007/BF00739568)): introduces the random-stirring
-  representation for the spin-$1/2$ Heisenberg ferromagnet.
+  representation for the spin-1/2 Heisenberg ferromagnet.
 * **D. Ioffe and B. Tóth (2020)**, *Split-and-Merge in Stationary Random
   Stirring on Lattice Torus*, J. Stat. Phys. **180**, 630–653
   ([DOI](https://doi.org/10.1007/s10955-020-02487-2),
