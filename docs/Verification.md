@@ -12,7 +12,15 @@ repository on 2026-12-23 UTC (`03:13:39` to `03:20:09` UTC) on an arm64 macOS
 host. A single clean build and declaration audit
 ([`scripts/verify.sh`](../scripts/verify.sh)) was followed immediately by a
 dual-kernel export comparison ([`scripts/compare.sh`](../scripts/compare.sh)),
-with each Lean worker restricted to a single thread.
+with each Lean worker restricted to a single thread. Subsequent editorial and
+metadata refinements in [`README.md`](../README.md), [`docs/Proof.md`](Proof.md),
+this document, and [`formalization.yaml`](../formalization.yaml) left all 93
+Lean source files (`Lean SHA256`), [`comparator.json`](../comparator.json),
+[`LICENSE`](../LICENSE), toolchain and package pins, and verification scripts
+byte-for-byte unchanged; [docs/verification/sources.sha256](verification/sources.sha256)
+and [docs/verification/registry.log](verification/registry.log) were regenerated
+and re-verified offline via `python3 -B scripts/check.py --manifest` and the
+`PalomarSubmission` (`44e9b92236abf993fa0e97c7d01046bd661a8d61`) static suite.
 
 ## Observed timings and resource usage
 
@@ -103,8 +111,9 @@ dependency closure of every target:
    [`scripts/Interface.lean`](../scripts/Interface.lean) loads `Challenge` and
    `Solution` into separate environments forked from the same nine Mathlib
    imports and traverses every local kernel declaration. It audited all 2,193
-   distinct local declarations in `Solution` (1,557 theorems and 545 definitions,
-   with executable recursion helpers checked to have total kernel parents and
+   distinct local declarations in `Solution` (1,557 theorems, 545 definitions,
+   and 91 inductive-type, constructor, and recursor declarations, with
+   executable recursion helpers checked to have total kernel parents and
    excluded from logical closures) and all 47 non-placeholder declarations in
    `Challenge` (40 definitions and 7 Lean-generated auxiliary theorems),
    verifying body-for-body equality of all 40 model definitions and exact type
@@ -115,10 +124,10 @@ dependency closure of every target:
    [`comparator.json`](../comparator.json) contains no `external_kernels` key,
    writes a temporary configuration enabling `con-ron --jobs=2 --verified`, and
    invokes `lake comparator`. `con-ron` accepted all 48,429 exported
-   declarations (including transitive Mathlib and Lean core dependencies, plus
-   30 internal `Lean.Syntax` records folded in-process by `con-ron`), followed
-   by acceptance from Lean's default kernel (`Your solution is okay!`). The
-   temporary configuration file is removed on exit.
+   declarations (including transitive Mathlib and Lean core dependencies and 30
+   in-process generated `Lean.Syntax` declarations), followed by acceptance from
+   Lean's default kernel (`Your solution is okay!`). The temporary configuration
+   file is removed on exit.
 
 ## Pinned environment and input fingerprints
 
@@ -133,7 +142,7 @@ dependency closure of every target:
 | `LICENSE` SHA-256 | `cfc7749b96f63bd31c3c42b5c471bf756814053e847c10f3eb003417bc523d30` (verbatim Apache-2.0) |
 | `con-ron` binary SHA-256 | `7465bff67f9fdb1313bae4ad3cd32a876b8271bd09143e28c78ed452649fa6b3` |
 | `Lean SHA256` (93 Lean files) | `988c2298edfe896b5ccc4f5b320cc4241733af9bf9333bf17ba744242487e229` |
-| `Inputs SHA256` (106 verification inputs) | `c08292ff3fbb1d22df12a1bd3276ca6eeb7ba66e48ec8fde84dc5b864b13d570` |
+| `Inputs SHA256` (106 verification inputs) | `71aeb011b6056adf92f92e29f3bfe8ab67dcf5dcdb3aa6141eae0235577456eb` (pre-refinement build manifest: `c08292ff3fbb1d22df12a1bd3276ca6eeb7ba66e48ec8fde84dc5b864b13d570`) |
 | Lean source inventory | 93 files, every file starting with `module`, longest file `Toth34/Torus.lean` at 356 physical lines |
 | `Challenge.lean` | 271 physical lines, 13,573 bytes; 9 pinned `Mathlib.*` submodule imports |
 

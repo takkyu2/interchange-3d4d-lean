@@ -92,16 +92,16 @@ lengths $L + 3$ at every fixed time $s \ge s_0(d)$, and then transfers this
 bound to the infinite lattice via `finite_to_infinite`:
 
 1. **Discrete-time circuits and unweighted simultaneous pin bounds.** At fixed
-   volume and time $s$, we first approximate the Poisson clock field by a fine
-   time mesh of $J$ complete sweeps over all torus bonds, with each gate
-   swapping independently with probability $\lambda = 1 - e^{-s/J}$.
-   Independent Bernoulli "pins" are placed at phase zero with real mean count
-   $\nu \in [0, V]$ without altering the swap law. Using an adaptive
-   product-measure exposure argument and representing random pins as additional
-   two-way switches attached to external ports, the probability that every site
-   in a test set $T$ misses the pins is bounded by $r^{|T|}$, where $r$ is the
-   averaged one-point return probability to $T$ (without assuming independence
-   across test points).
+   torus side length $N = L + 3$ (volume $V = N^d$) and time $s$, we first
+   approximate the Poisson clock field by a fine time mesh of $J$ complete
+   sweeps over all torus bonds, with each gate swapping independently with
+   probability $\lambda = 1 - e^{-s/J}$. Independent Bernoulli "pins" are placed
+   at phase zero with real mean count $\nu \in [0, V]$ without altering the swap
+   law. Using an adaptive product-measure exposure argument and representing
+   random pins as additional two-way switches attached to external ports, the
+   probability that every site in a test set $T$ misses the pins is bounded by
+   $r^{|T|}$, where $r$ is the averaged one-point return probability to $T$
+   (without assuming independence across test points).
 2. **Conditioned one-point harmonic equation.** Conditioning on the union $O$
    of all space-time cycles that avoid the pin set $P$ can shift the
    conditional bias of a free gate; nevertheless, flipping a single gate whose
@@ -182,9 +182,11 @@ each $d \in \{3, 4\}$. It does not assert uniqueness of a critical time,
 almost-sure existence of an infinite cycle somewhere on $\mathbb Z^d$ (a
 zero-one law), sharp large-time asymptotics for $\theta(d, s)$, bounds on
 higher-ranked cycles ($i \ge 2$), a Poisson–Dirichlet limiting law for ranked
-cycle lengths, or winding estimates. Because $\sum_C (|C|/V)^2 \le p_{1,N} \le \varepsilon + \mathbf 1_{\{p_{1,N} \ge \varepsilon\}}$,
-a positive lower limit $a > 0$ for the pair probability immediately implies
-$\liminf_{N \to \infty} \Pr_{N,s}(p_{1,N} \ge \varepsilon) \ge a - \varepsilon$
+cycle lengths, or winding estimates. Writing $p_{1,N} = \max_C |C| / N^d$ for
+the largest cycle-volume fraction on the torus, the elementary bound
+$\sum_C (|C|/N^d)^2 \le p_{1,N} \le \varepsilon + \mathbf 1_{\{p_{1,N} \ge \varepsilon\}}$
+shows that a positive lower limit $a > 0$ for the pair probability immediately
+implies $\liminf_{N \to \infty} \Pr_{N,s}(p_{1,N} \ge \varepsilon) \ge a - \varepsilon$
 for every $\varepsilon > 0$ (and in particular $\ge a / 4$ for every
 $0 < \varepsilon \le a / 4$); this downstream implication (for the first rank
 $i = 1$ in Ioffe–Tóth Conjecture 1(ii)) is also checked independently in
@@ -238,7 +240,7 @@ dual-kernel comparison scripts:
 python3 -B scripts/check.py --manifest
 export LEAN_NUM_THREADS=1 LEAN_IMPORT_WORKERS=1 OMP_NUM_THREADS=1
 export OPENBLAS_NUM_THREADS=1 MKL_NUM_THREADS=1 VECLIB_MAXIMUM_THREADS=1
-export NUMEXPR_NUM_THREADS=1 BLIS_NUM_THREADS=1 PYTHONHASHSEED=0
+export BLIS_NUM_THREADS=1 NUMEXPR_NUM_THREADS=1 PYTHONHASHSEED=0
 lake exe cache get
 VERIFY_JOBS=2 ./scripts/verify.sh
 ./scripts/compare.sh

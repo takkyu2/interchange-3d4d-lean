@@ -324,8 +324,8 @@ points, and *wide* if it contains at most $6 \cdot 8^j$ points.
   good cubes by two-face coordinate paths of length at most $20B$
   ([`Toth34/Rect.lean`](../Toth34/Rect.lean)) averages over
   $(2B + 1)^d \ge B^3$ translates while keeping single-step edge overlap
-  bounded by $81^4$, contracting the energy coefficient by at least $1 / 16$ per
-  scale ([`Toth34/Averaging.lean`](../Toth34/Averaging.lean)).
+  bounded by $81^4$, contracting the amplitude coefficient (multiplying
+  $\sqrt{E}$) by $1 / 16$ per scale ([`Toth34/Averaging.lean`](../Toth34/Averaging.lean)).
 * **Common top-level value and wide-set summation.** Lifting any free point $y$
   within radius $R$ of a regular center $x$ to the universal cover and stepping
   up to the top-level average $z$ at the lattice origin yields a single common
